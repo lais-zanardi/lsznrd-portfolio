@@ -4,29 +4,46 @@ import { useI18n } from "@/lib/i18n";
 export function Skills() {
   const { t } = useI18n();
   const hardGroups = [
-    { labelKey: "skills.group.languages", items: [
-      { name: "JavaScript", level: 90 },
-      { name: "React", level: 90 },
-      { name: "HTML5 / CSS3", level: 95 },
-      { name: "EJS", level: 85 },
-      { name: "Typescript", level: 82 },
-    ]},
-    { labelKey: "skills.group.frameworks", items: [
-      { name: "Node.js", level: 88 },
-      { name: "Java + Spring Boot", level: 85 },
-      { name: "Express", level: 82 },
-      { name: "RabbitMQ", level: 84 },
-      { name: "Docker", level: 79 },
-    ]},
-    { labelKey: "skills.group.databases", items: [
-      { name: "MySQL / PostgreSQL", level: 80 },
-      { name: "MongoDB", level: 75 },
-    ]},
-    { labelKey: "skills.group.tools", items: [
-      { name: "GitHub", level: 92 },
-      { name: "Jira", level: 85 },
-      { name: "Google AI Pro", level: 88 },
-    ]},
+    {
+      labelKey: "skills.group.frontend",
+      items: [
+        { name: "TypeScript / JavaScript", level: 90 },
+        { name: "React", level: 90 },
+        { name: "HTML5 / CSS3 / Tailwind", level: 92 },
+      ],
+    },
+    {
+      labelKey: "skills.group.backend",
+      items: [
+        { name: "Node.js / Express", level: 88 },
+        { name: "Java / Spring Boot", level: 85 },
+        { name: t("skills.item.rest"), level: 86 },
+      ],
+    },
+    {
+      labelKey: "skills.group.mobile",
+      items: [
+        { name: "Android / Kotlin", level: 84 },
+        { name: "Jetpack Compose", level: 82 },
+        { name: "MQTT (IoT)", level: 80 },
+      ],
+    },
+    {
+      labelKey: "skills.group.databases",
+      items: [
+        { name: "PostgreSQL / MySQL", level: 85 },
+        { name: "MongoDB", level: 76 },
+        { name: "RabbitMQ", level: 84 },
+      ],
+    },
+    {
+      labelKey: "skills.group.devops",
+      items: [
+        { name: "Docker", level: 82 },
+        { name: "Git / GitHub / GitLab", level: 92 },
+        { name: "CI/CD & DevOps", level: 80 },
+      ],
+    },
   ];
 
   const softSkills = [
@@ -54,7 +71,7 @@ export function Skills() {
         <div className="mb-12 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-500">
           <span className="text-brand-pink">[01]</span> {t("skills.hard")}
         </div>
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {hardGroups.map((g, gi) => (
             <motion.div
               key={g.labelKey}

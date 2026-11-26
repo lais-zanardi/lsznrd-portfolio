@@ -2,14 +2,13 @@ import { motion } from "framer-motion";
 import portrait from "@/assets/portrait.png";
 import { useI18n } from "@/lib/i18n";
 
-const areas = [
-  "Desenvolvimento Web",
-  "Backend (Node.js)",
-  "Frontend (HTML/CSS/JS)",
-  "Banco de Dados (Sequelize)",
-  "Gestão de Repositórios",
-  "Metodologias Ágeis",
-];
+const areaKeys = [
+  "intro.areas.backend",
+  "intro.areas.devops",
+  "intro.areas.architecture",
+  "intro.areas.cloud",
+  "intro.areas.databases",
+] as const;
 
 export function About() {
   const { t } = useI18n();
@@ -59,7 +58,7 @@ export function About() {
             {t("intro.desc")}
           </p>
 
-          <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-4">
+          <div className="mt-2 grid grid-cols-1 gap-x-6 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-2">
             {(["course", "institution", "period", "status"] as const).map((k) => (
               <div key={k}>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
@@ -96,12 +95,12 @@ export function About() {
               {t("intro.areas.title")}
             </span>
             <div className="flex flex-wrap gap-2">
-              {areas.map((a) => (
+              {areaKeys.map((key) => (
                 <span
-                  key={a}
+                  key={key}
                   className="border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-brand-pink/50 hover:text-brand-pink"
                 >
-                  {a}
+                  {t(key)}
                 </span>
               ))}
             </div>
