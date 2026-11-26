@@ -1,93 +1,130 @@
-# academic-portfolio
+<div align="center">
 
+# Laís Zanardi Inocêncio — Portfólio Acadêmico & Profissional
 
+**Desenvolvimento de Software Multiplataforma · Fatec São José dos Campos · Estagiária na Ericsson**
 
-## Getting started
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TanStack Start](https://img.shields.io/badge/TanStack_Start-SSR-FF4154?style=for-the-badge&logo=reactrouter&logoColor=white)](https://tanstack.com/start)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Ready-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+</div>
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Sobre o Projeto
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Portfólio web desenvolvido para apresentar minha trajetória acadêmica na **Fatec São José dos Campos** (Desenvolvimento de Software Multiplataforma), experiência profissional como estagiária na **Ericsson**, projetos práticos, habilidades técnicas e certificações.
 
+A interface combina uma estética moderna em **Dark/Light Mode** com tipografia técnica (`Inter` + `JetBrains Mono`), efeitos sutis de vidro (`liquid-glass`), animações fluidas com **Framer Motion** e suporte completo a **internacionalização (PT-BR / EN)**.
+
+---
+
+## Destaques e Funcionalidades
+
+- **Internacionalização completa (PT / EN):** Alternância instantânea de idioma em toda a aplicação com persistência em `localStorage`.
+- **Tema Dark & Light:** Suporte nativo a modo escuro e modo claro com design tokens em `OKLCH`.
+- **Renderização SSR & Deploy Serverless:** Construído com **TanStack Start** e **Nitro**, pronto para publicação na **Cloudflare Pages**.
+- **Portfólio de Projetos Detalhado:** Cada projeto apresenta contexto semestral, problema, solução, desafios técnicos, resultados, tech stack e link direto para o repositório.
+- **Credenciais Técnicas Expansíveis:** Cards das certificações da Fatec (Microcertificações e Certificações Intermediárias) com expansão independente de competências.
+- **Contato Protegido:** Ação direta de contato sem exposição de e-mail em texto puro contra scrapers.
+
+---
+
+## Seções do Portfólio
+
+| Seção | Descrição |
+| --- | --- |
+| **Apresentação** | Bio, informações acadêmicas, objetivos e áreas de interesse (Backend, DevOps, Arquitetura, Cloud e Bancos de Dados). |
+| **Currículo** | Formação acadêmica, trajetória profissional na Ericsson e certificações em destaque. |
+| **Portfólio** | 5 projetos práticos cobrindo Data & Web, Gestão & Logística, Microsserviços, IoT & Clima e Mobile Android. |
+| **Habilidades** | Hard skills organizadas por domínio (Frontend, Backend, Mobile & IoT, Bancos de Dados e DevOps) e Soft skills. |
+| **Certificações** | Credenciais técnicas da Fatec com lista interativa de competências. |
+| **Contato** | Links para LinkedIn, GitHub e CTA direto para conversa. |
+
+---
+
+## Tech Stack
+
+- **Framework & Roteamento:** [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) + [TanStack Query](https://tanstack.com/query)
+- **Interface & Estilo:** [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Shadcn UI / Radix UI](https://ui.shadcn.com/), [Lucide React](https://lucide.dev/)
+- **Animações:** [Framer Motion](https://www.framer.com/motion/)
+- **Build & Deploy:** [Vite 7](https://vitejs.dev/), [Nitro](https://nitro.unjs.io/), [@cloudflare/vite-plugin](https://developers.cloudflare.com/workers/)
+- **Qualidade de Código:** TypeScript (`strict`), ESLint e Prettier
+
+---
+
+## Estrutura do Projeto
+
+```text
+academic-portfolio/
+├── src/
+│   ├── assets/                   # Imagens de perfil e capas dos projetos
+│   ├── components/
+│   │   ├── portfolio/            # Seções principais (Nav, Hero, About, Curriculum, Projects, Skills, Certifications, Contact)
+│   │   └── ui/                   # Componentes base Shadcn / Radix UI
+│   ├── hooks/                    # Hooks customizados
+│   ├── lib/
+│   │   ├── i18n.tsx              # Provedor e dicionários PT / EN
+│   │   ├── theme.tsx             # Controle de tema Dark / Light
+│   │   └── utils.ts              # Utilitários de estilo (cn)
+│   ├── routes/
+│   │   ├── __root.tsx            # Shell HTML, providers globais e metadados
+│   │   └── index.tsx             # Página principal do portfólio
+│   └── styles.css                # Tokens de design, tema e utilitários visuais
+├── vite.config.ts
+├── tsconfig.json
+└── package.json
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/lsznrd/academic-portfolio.git
-git branch -M main
-git push -uf origin main
+
+---
+
+## Como Executar Localmente
+
+### Pré-requisitos
+- **Node.js 20+** (ou **Bun**)
+- **npm** ou **bun**
+
+### Passos
+
+```bash
+# 1. Clone o repositório
+git clone https://gitlab.com/lsznrd/academic-portfolio.git
+cd academic-portfolio
+
+# 2. Instale as dependências
+npm install
+
+# 3. Inicie o servidor de desenvolvimento
+npm run dev
 ```
 
-## Integrate with your tools
+A aplicação estará disponível em `http://localhost:8080`.
 
-* [Set up project integrations](https://gitlab.com/lsznrd/academic-portfolio/-/settings/integrations)
+---
 
-## Collaborate with your team
+## Scripts Disponíveis
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento com HMR |
+| `npm run build` | Gera o build de produção |
+| `npm run preview` | Pré-visualiza o build de produção localmente |
+| `npm run lint` | Executa a verificação de lint com ESLint |
+| `npm run format` | Formata o código com Prettier |
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## Contato
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- **LinkedIn:** [linkedin.com/in/lais-zanardi-inocencio](https://www.linkedin.com/in/lais-zanardi-inocencio/)
+- **GitHub:** [github.com/lais-zanardi](https://github.com/lais-zanardi)
 
-***
+---
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+<div align="center">
+  <sub>© 2026 Laís Zanardi Inocêncio</sub>
+</div>
