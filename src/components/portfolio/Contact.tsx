@@ -4,6 +4,18 @@ import { useI18n } from "@/lib/i18n";
 
 export function Contact() {
   const { t } = useI18n();
+
+  // Email protegido contra scrapers que vasculham texto estático
+  const getEmail = () => {
+    const user = "zanardilais";
+    const domain = "gmail.com";
+    return `${user}@${domain}`;
+  };
+
+  const handleMailTo = () => {
+    window.location.href = `mailto:${getEmail()}`;
+  };
+
   return (
     <section id="contato" className="relative overflow-hidden border-t border-white/5 px-6 py-40">
       <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[400px] w-[700px] rounded-full bg-brand-red/15 blur-[140px]" />
@@ -32,48 +44,66 @@ export function Contact() {
           {t("contact.desc")}
         </p>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="mailto:zanardilais@gmail.com"
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={handleMailTo}
             className="group inline-flex items-center gap-2 bg-brand-pink px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-black shadow-[5px_5px_0px_0px_var(--brand-red)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--brand-red)]"
           >
             {t("contact.cta")}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href="mailto:zanardilais@gmail.com"
-            className="font-display text-lg italic text-neutral-300 underline decoration-white/20 underline-offset-8 transition-colors hover:text-brand-pink"
-          >
-            lais.inocencio@aluno.cps.sp.gov.br
-          </a>
+          </button>
         </div>
 
         <div className="mt-16 flex justify-center gap-3">
-          {[
-            { Icon: Linkedin, href: "https://www.linkedin.com/in/lais-zanardi-inocencio/", label: "LinkedIn" },
-            { Icon: Github, href: "https://github.com/lais-zanardi", label: "GitHub" },
-            { Icon: Mail, href: "mailto:zanardilais@gmail.com", label: "Email" },
-          ].map(({ Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noreferrer" : undefined}
-              aria-label={label}
-              className="group grid size-12 place-items-center border border-white/10 bg-white/5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-pink/50 hover:bg-brand-pink/10"
-            >
-              <Icon className="size-4 text-neutral-400 transition-colors group-hover:text-brand-pink" />
-            </a>
-          ))}
+          <a
+            href="https://www.linkedin.com/in/lais-zanardi-inocencio/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="group grid size-12 place-items-center border border-white/10 bg-white/5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-pink/50 hover:bg-brand-pink/10"
+          >
+            <Linkedin className="size-4 text-neutral-400 transition-colors group-hover:text-brand-pink" />
+          </a>
+          <a
+            href="https://github.com/lais-zanardi"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="group grid size-12 place-items-center border border-white/10 bg-white/5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-pink/50 hover:bg-brand-pink/10"
+          >
+            <Github className="size-4 text-neutral-400 transition-colors group-hover:text-brand-pink" />
+          </a>
+          <button
+            type="button"
+            onClick={handleMailTo}
+            aria-label="Email"
+            className="group grid size-12 place-items-center border border-white/10 bg-white/5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-pink/50 hover:bg-brand-pink/10"
+          >
+            <Mail className="size-4 text-neutral-400 transition-colors group-hover:text-brand-pink" />
+          </button>
         </div>
       </motion.div>
 
       <div className="relative mx-auto mt-32 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 md:flex-row">
         <div>{t("contact.footer")}</div>
         <div className="flex gap-6">
-          <span>linkedin/laiszanardi</span>
-          <span>github/laiszanardi</span>
-          <span>{t("contact.status")}</span>
+          <a
+            href="https://www.linkedin.com/in/lais-zanardi-inocencio/"
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-brand-pink"
+          >
+            linkedin/lais-zanardi-inocencio
+          </a>
+          <a
+            href="https://github.com/lais-zanardi"
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-brand-pink"
+          >
+            github/lais-zanardi
+          </a>
         </div>
       </div>
     </section>

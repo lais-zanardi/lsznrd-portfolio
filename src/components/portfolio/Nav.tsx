@@ -12,9 +12,7 @@ export function Nav() {
     { label: t("nav.curriculum"), href: "#curriculo" },
     { label: t("nav.projects"), href: "#projetos" },
     { label: t("nav.skills"), href: "#skills" },
-    { label: t("nav.academic"), href: "#documentos" },
     { label: t("nav.certs"), href: "#certificados" },
-    { label: t("nav.events"), href: "#eventos" },
   ];
 
   return (
