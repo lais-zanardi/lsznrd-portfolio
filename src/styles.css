@@ -67,14 +67,14 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.14 0.005 285);
-  --foreground: oklch(0.985 0 0);
+  --background: oklch(0.962 0.006 95);
+  --foreground: oklch(0.155 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.155 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.62 0.23 8);
-  --primary-foreground: oklch(0.14 0.005 285);
+  --popover-foreground: oklch(0.155 0 0);
+  --primary: oklch(0.54 0.23 12);
+  --primary-foreground: oklch(0.99 0 0);
   --brand-red: oklch(0.62 0.23 8);
   --brand-pink: oklch(0.78 0.16 350);
   --secondary: oklch(0.968 0.007 247.896);
@@ -155,8 +155,8 @@
   }
 
   html.light body {
-    background-color: #fafaf7;
-    color: #0a0a0a;
+    background-color: #f4f3ee;
+    color: #0c0c0c;
   }
 }
 
@@ -223,47 +223,111 @@
 }
 .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
 
-/* ---------------- Light mode overrides ----------------
- * Map the dark-mode utility classes used across portfolio components
- * to readable light-mode equivalents without touching every component.
+/* ---------------- Light mode overrides ("Editorial Paper & Ink") ----------------
+ * Recalibrate brand colors, surfaces, borders, typography, CTAs, and effects
+ * for html.light while keeping html.dark completely untouched.
  */
+html.light {
+  --brand-red: oklch(0.54 0.23 12);
+  --brand-pink: oklch(0.50 0.21 352);
+}
+
+/* Textures */
 html.light .grid-pattern {
-  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.10) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(12, 12, 12, 0.11) 1px, transparent 0);
 }
 html.light .noise { opacity: 0; }
 
-html.light .bg-\[\#050505\] { background-color: #fafaf7 !important; }
-html.light .bg-black\/60 { background-color: rgba(255,255,255,0.75) !important; }
-html.light .bg-black\/50 { background-color: rgba(255,255,255,0.7) !important; }
-html.light .bg-black\/40 { background-color: rgba(255,255,255,0.6) !important; }
-html.light .bg-neutral-900 { background-color: #ececec !important; }
-html.light .bg-neutral-950\/40 { background-color: rgba(245,245,242,0.6) !important; }
+/* Page & alternating section backgrounds */
+html.light .bg-\[\#050505\] { background-color: #f4f3ee !important; }
+html.light .bg-neutral-950\/40 { background-color: #eae8e0 !important; }
+html.light .bg-neutral-900 { background-color: #e5e3da !important; }
 
-html.light .bg-white\/5 { background-color: rgba(0,0,0,0.04) !important; }
-html.light .bg-white\/10 { background-color: rgba(0,0,0,0.08) !important; }
-html.light .bg-white\/\[0\.03\] { background-color: rgba(0,0,0,0.03) !important; }
+/* Translucent bars & surfaces */
+html.light .bg-black\/60 { background-color: rgba(244, 243, 238, 0.86) !important; }
+html.light .bg-black\/50 { background-color: rgba(255, 255, 255, 0.85) !important; }
 
-html.light .border-white\/5 { border-color: rgba(0,0,0,0.06) !important; }
-html.light .border-white\/10 { border-color: rgba(0,0,0,0.10) !important; }
-html.light .border-white\/15 { border-color: rgba(0,0,0,0.14) !important; }
-html.light .border-white\/20 { border-color: rgba(0,0,0,0.18) !important; }
+/* Elevated cards: crisp pure white with subtle editorial shadow */
+html.light .bg-black\/40 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(12, 12, 12, 0.04), 0 8px 20px -16px rgba(12, 12, 12, 0.14);
+}
+html.light .bg-white\/\[0\.03\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(12, 12, 12, 0.04), 0 8px 20px -16px rgba(12, 12, 12, 0.14);
+}
+html.light .from-white\/\[0\.04\] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(12, 12, 12, 0.05), 0 10px 24px -18px rgba(12, 12, 12, 0.16);
+}
+html.light .liquid-glass {
+  background: #ffffff !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(12, 12, 12, 0.05), 0 14px 32px -20px rgba(12, 12, 12, 0.18);
+}
 
-html.light .text-white { color: #0a0a0a !important; }
-html.light .text-neutral-200 { color: #1f1f1f !important; }
-html.light .text-neutral-300 { color: #2a2a2a !important; }
-html.light .text-neutral-400 { color: #4a4a4a !important; }
-html.light .text-neutral-500 { color: #6b6b6b !important; }
+/* Subtle interactive surfaces & hover states */
+html.light .bg-white\/5 { background-color: rgba(12, 12, 12, 0.04) !important; }
+html.light .bg-white\/10 { background-color: rgba(12, 12, 12, 0.10) !important; }
+html.light .hover\:bg-white\/10:hover { background-color: rgba(12, 12, 12, 0.08) !important; }
+html.light .hover\:bg-white\/\[0\.05\]:hover { background-color: #faf9f5 !important; }
+html.light .hover\:bg-white\/\[0\.06\]:hover { background-color: #faf9f5 !important; }
+
+/* Sharp editorial borders */
+html.light .border-white\/5 { border-color: rgba(12, 12, 12, 0.10) !important; }
+html.light .border-white\/10 { border-color: rgba(12, 12, 12, 0.14) !important; }
+html.light .border-white\/15 { border-color: rgba(12, 12, 12, 0.20) !important; }
+html.light .border-white\/20 { border-color: rgba(12, 12, 12, 0.24) !important; }
+
+/* Typography & ink hierarchy */
+html.light .text-white { color: #0c0c0c !important; }
+html.light .text-neutral-100 { color: #0c0c0c !important; }
+html.light .text-neutral-200 { color: #171717 !important; }
+html.light .text-neutral-300 { color: #2b2b2b !important; }
+html.light .text-neutral-400 { color: #4b4b48 !important; }
+html.light .text-neutral-500 { color: #5e5d58 !important; }
+html.light .hover\:text-white:hover { color: #0c0c0c !important; }
+
+/* Brutalist CTAs & high-contrast brand pills */
+html.light .bg-brand-pink.text-black {
+  background-color: #0c0c0c !important;
+  color: #ffffff !important;
+}
+html.light .bg-brand-red.text-black {
+  color: #ffffff !important;
+}
+
+/* Badges overlaid on project photography */
+html.light .project-media-badge {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(12, 12, 12, 0.20) !important;
+  color: #0c0c0c !important;
+  box-shadow: 0 2px 8px rgba(12, 12, 12, 0.18);
+}
+html.light .project-media-badge-accent {
+  color: var(--brand-pink) !important;
+}
 
 html.light .ring-black { --tw-ring-color: #ffffff !important; }
 
-html.light .liquid-glass {
-  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 30px 80px -40px rgba(225,29,72,0.18);
+/* Glitch effect adapted for light paper */
+html.light .glitch::before,
+html.light .glitch::after {
+  mix-blend-mode: multiply;
+  opacity: 0.45;
 }
+html.light .glitch::before { color: var(--brand-pink); }
+html.light .glitch::after { color: var(--brand-red); }
 
-/* Decorative ghost text becomes too invisible on light bg with white/2.5 — bump it */
-html.light .text-white\/\[0\.025\] { color: rgba(0,0,0,0.04) !important; }
+/* Decorative ghost text */
+html.light .text-white\/\[0\.025\] { color: rgba(12, 12, 12, 0.045) !important; }
 
-/* Ambient glows still look nice but tone them down on light */
-html.light .bg-brand-red\/20,
-html.light .bg-brand-red\/15 { opacity: 0.6; }
+/* Toned-down ambient glows (scoped to rounded-full so badges keep 100% text opacity) */
+html.light .rounded-full.bg-brand-red\/20,
+html.light .rounded-full.bg-brand-red\/15,
+html.light .rounded-full.bg-brand-red\/10,
+html.light .rounded-full.bg-brand-pink\/10 {
+  opacity: 0.22;
+}

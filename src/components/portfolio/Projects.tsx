@@ -93,10 +93,10 @@ export function Projects() {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="pointer-events-none absolute inset-0 noise opacity-15" />
                   <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2 pointer-events-none">
-                    <span className="shrink-0 border border-white/20 bg-black/60 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-pink backdrop-blur">
+                    <span className="project-media-badge project-media-badge-accent shrink-0 border border-white/20 bg-black/60 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-pink backdrop-blur">
                       {tag}
                     </span>
-                    <span className="max-w-[65%] truncate text-right border border-white/20 bg-black/60 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-200 backdrop-blur">
+                    <span className="project-media-badge max-w-[65%] truncate text-right border border-white/20 bg-black/60 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-200 backdrop-blur">
                       {t(`projects.${p.key}.context`)}
                     </span>
                   </div>
